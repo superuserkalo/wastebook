@@ -1,5 +1,9 @@
 # Changelog
 
+## 0.1.1
+
+- Uses Loose Ends 0.1.2. The record's file name can no longer be predicted, so a repository cannot make git commit your messages. Records from 0.1.0 are ignored.
+
 ## 0.1.0
 
 The first release.

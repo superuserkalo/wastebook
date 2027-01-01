@@ -1,5 +1,5 @@
 import assert from "node:assert/strict";
-import { chmodSync, existsSync, mkdirSync, readFileSync, symlinkSync, writeFileSync } from "node:fs";
+import { chmodSync, existsSync, mkdirSync, readFileSync, readdirSync, symlinkSync, writeFileSync } from "node:fs";
 import { createServer } from "node:http";
 import { spawn } from "node:child_process";
 import { join } from "node:path";
@@ -66,7 +66,7 @@ test("a failed run, an old run and an invented run are not evidence", () => {
   p.run("run", "--", "true");
   const id = p.say();
   brief(p, id);
-  const log = readFileSync(join(p.cwd, ".wastebook/log.jsonl"), "utf8");
+  const log = readFileSync(join(p.cwd, ".wastebook", readdirSync(join(p.cwd, ".wastebook")).find((f) => f.startsWith("log-"))), "utf8");
   const old = log.match(/"id":"(r-\w{3})"/)[1];
   const failed = p.run("run", "--", "exit 3");
   assert.equal(failed.code, 3, "passes on the exit code");

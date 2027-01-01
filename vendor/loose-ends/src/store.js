@@ -6,7 +6,9 @@
 // A project can come from a stranger, and git can bring in files at any time. So
 // each line is signed with a key kept outside the project, and a line without a
 // valid signature does not exist. Otherwise a repository could ship a "note from
-// the user", and the agent would believe it.
+// the user", and the agent would believe it. The file's name comes from the same
+// key. Otherwise a repository could contain that file already, and git would
+// commit the user's messages along with it.
 
 import { createHmac, randomBytes, timingSafeEqual } from "node:crypto";
 import { closeSync, constants, existsSync, lstatSync, mkdirSync, openSync, readFileSync, rmSync, writeSync } from "node:fs";
@@ -79,12 +81,19 @@ export class Store {
     this.root = projectRoot(cwd, folder);
     this.folder = folder;
     this.dir = join(this.root, folder);
-    this.file = join(this.dir, "log.jsonl");
+  }
+
+  get file() {
+    return join(this.dir, `log-${this.#hash("name").toString("hex").slice(0, 12)}.jsonl`);
+  }
+
+  #hash(text) {
+    this.#key ??= signingKey(this.folder);
+    return createHmac("sha256", this.#key).update(text).digest();
   }
 
   #sign(rest) {
-    this.#key ??= signingKey(this.folder);
-    return createHmac("sha256", this.#key).update(rest).digest("base64url").slice(0, MAC);
+    return this.#hash(rest).toString("base64url").slice(0, MAC);
   }
 
   #isOurs(line) {

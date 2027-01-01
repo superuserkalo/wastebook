@@ -22,7 +22,7 @@ export const antigravity = {
     return [file()];
   },
   uninstall({ name }) {
-    return existsSync(file()) && editJson(file(), name, (data) => delete data[name]) ? [file()] : [];
+    return existsSync(file()) && editJson(file(), name, (data) => delete data[name], { backup: false }) ? [file()] : [];
   },
   installed: ({ name }) => Boolean(readJson(file()).data[name]),
   read(event, p) {

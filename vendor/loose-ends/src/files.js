@@ -26,16 +26,17 @@ export function readJson(file) {
 }
 
 /**
- * Change a JSON file in place. The first time, the original is kept beside it.
+ * Change a JSON file in place. The first time, the original is kept beside it,
+ * unless `backup` is false.
  * @returns {boolean} Whether anything changed.
  */
-export function editJson(file, name, change) {
+export function editJson(file, name, change, { backup = true } = {}) {
   const { data, indent, text } = readJson(file);
   const before = JSON.stringify(data);
   change(data);
   if (JSON.stringify(data) === before) return false;
-  const backup = `${file}.before-${name}`;
-  if (text !== null && !existsSync(backup)) copyFileSync(file, backup);
+  const copy = `${file}.before-${name}`;
+  if (backup && text !== null && !existsSync(copy)) copyFileSync(file, copy);
   writeSafely(file, JSON.stringify(data, null, indent) + "\n");
   return true;
 }

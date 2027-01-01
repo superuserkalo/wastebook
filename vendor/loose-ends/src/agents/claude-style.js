@@ -56,7 +56,7 @@ function claudeStyle({ id, name, bin, dir, file, events, seconds = 1, next, onIn
         if (data.hooks) removeHooks(data.hooks, tool);
         if (data.hooks && !Object.keys(data.hooks).length) delete data.hooks;
         onUninstall?.(data, tool);
-      });
+      }, { backup: false });
       return changed ? [file()] : [];
     },
     installed({ name: tool }) {

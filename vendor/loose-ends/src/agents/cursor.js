@@ -36,7 +36,7 @@ export const cursor = {
     return [file()];
   },
   uninstall({ name }) {
-    return existsSync(file()) && editJson(file(), name, (data) => remove(data, name)) ? [file()] : [];
+    return existsSync(file()) && editJson(file(), name, (data) => remove(data, name), { backup: false }) ? [file()] : [];
   },
   installed: ({ name }) => (readJson(file()).data.hooks?.stop ?? []).some(isOurs(name)),
   read(event, p) {
