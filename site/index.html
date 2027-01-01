@@ -1,0 +1,169 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>Wastebook: ramble at your coding agent and get checked work back</title>
+    <meta name="description" content="Turns messy or dictated prompts into a clean brief, and makes your coding agent prove each request before it calls it done. Free and open source.">
+    <meta property="og:title" content="Wastebook: ramble at your coding agent and get checked work back">
+    <meta property="og:description" content="Turns messy or dictated prompts into a clean brief, and makes your coding agent prove each request before it calls it done. Free and open source.">
+    <meta property="og:image" content="https://wastebook.vercel.app/card.png">
+    <meta property="og:type" content="website">
+    <meta name="twitter:card" content="summary_large_image">
+    <link rel="canonical" href="https://wastebook.vercel.app/">
+    <link rel="icon" href="/icon.svg" type="image/svg+xml">
+    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="stylesheet" href="/style.css">
+  </head>
+  <body>
+    <a class="skip" href="#main">Skip to content</a>
+    <header class="wrap top">
+      <a class="name" href="/">Wastebook</a>
+      <nav aria-label="Main">
+        <ul>
+          <li><a href="/#agents">Agents</a></li>
+          <li><a href="/docs">Docs</a></li>
+          <li><a href="https://github.com/superuserkalo/wastebook">GitHub</a></li>
+        </ul>
+      </nav>
+    </header>
+    <main id="main">
+      <div class="wrap grid hero">
+        <h1>Ramble at your coding agent and get checked work back</h1>
+        <p class="lead">Wastebook turns a messy or dictated message into a clean brief. Then it makes your agent prove every request before it may call the work done.</p>
+        <div class="get">
+          <div class="install"><code>curl -fsSL https://wastebook.vercel.app/install.sh | sh</code><button type="button" data-copy hidden>Copy</button></div>
+          <p class="note">Free and open source. For Claude Code, Codex, Cursor, Copilot, OpenCode and more, on macOS, Linux and WSL.</p>
+        </div>
+      </div>
+
+      <div class="wrap">
+        <h2 class="hidden">A real session</h2>
+        <div class="session">
+          <div class="said">
+            <h3>What was said</h3>
+            <blockquote>ok so um the card thing in the shop right, <mark id="shipping">free shipping should start at a hundred no wait eighty, eighty euros</mark>, and uh also <mark id="discount">there should be like a discount code thing, SAVE10 takes ten percent off the total, before shipping obviously</mark>, and <mark id="tests">make sure theres tests for it</mark>, oh and <mark id="cents">the total is wrong sometimes with cents, like 0.1 and 0.2 you know that thing, fix that</mark></blockquote>
+            <h3>Added while it worked</h3>
+            <blockquote><mark id="rename">oh and rename FREE_SHIPPING_FROM to FREE_SHIPPING_MINIMUM</mark></blockquote>
+          </div>
+          <div class="wrote">
+            <h3>What Wastebook recorded</h3>
+            <p>Pick a request to see the words it came from.</p>
+            <ul>
+            <li><button type="button" data-from="shipping" aria-pressed="false"><strong>Free shipping starts at 80 euros</strong><span class="state">Checked</span><span class="proof">Ran npm test, which passed</span></button></li>
+            <li><button type="button" data-from="discount" aria-pressed="false"><strong>Discount code SAVE10 takes 10% off the total, before shipping</strong><span class="state">Checked</span><span class="proof">Ran npm test, which passed</span></button></li>
+            <li><button type="button" data-from="tests" aria-pressed="false"><strong>Add tests for the discount code</strong><span class="state">Checked</span><span class="proof">Ran npm test, which passed</span></button></li>
+            <li><button type="button" data-from="cents" aria-pressed="false"><strong>Fix totals being wrong with cents (0.1 + 0.2)</strong><span class="state">Checked</span><span class="proof">Ran npm test, which passed</span></button></li>
+            <li><button type="button" data-from="rename" aria-pressed="false"><strong>Rename FREE_SHIPPING_FROM to FREE_SHIPPING_MINIMUM</strong><span class="state">Checked</span><span class="proof">Read src/cart.js, line 1, and found the new name</span></button></li>
+            </ul>
+            <h3 class="more">What it had to assume</h3>
+            <ul class="plain">
+              <li>The 80 euro threshold is checked against the total after the discount</li>
+              <li>Unknown codes give no discount; the code must be exactly SAVE10</li>
+            </ul>
+          </div>
+        </div>
+        <p class="note caption">A real session with Claude Code on a small test project. The message and the requests are word for word.</p>
+      </div>
+
+      <section class="wrap" aria-label="What it does">
+        <div class="grid row">
+          <div>
+            <h2>It writes out what you meant</h2>
+            <p>Before it touches your code, the agent turns your message into a brief. It looks up what you left out, and it has to name the line where it found it. Wastebook opens that line, so a file the agent made up is refused.</p>
+          </div>
+          <figure>
+            <dl class="brief">
+              <dt>Goal</dt>
+              <dd>Cart totals are right to the cent, with free shipping from 80 euros and a SAVE10 discount, covered by tests</dd>
+              <dt>Found</dt>
+              <dd>Free shipping threshold is currently 50 <code>src/cart.js:1</code></dd>
+              <dd>Total sums floating-point euros <code>src/cart.js:4</code></dd>
+            </dl>
+          </figure>
+        </div>
+        <div class="grid row">
+          <div>
+            <h2>It catches what you add later</h2>
+            <p>You read along, and you think of something else. Send it while the agent works, or leave a note from any terminal. It joins the list, and the agent cannot finish without it.</p>
+          </div>
+          <figure class="shell">
+            <pre><b>$ wastebook note "oh and rename FREE_SHIPPING_FROM to FREE_SHIPPING_MINIMUM"</b>
+Saved as r78. The agent gets it after its next step.</pre>
+          </figure>
+        </div>
+        <div class="grid row">
+          <div>
+            <h2>It checks instead of trusting</h2>
+            <p>The agent cannot close a request by saying so. Wastebook runs the test itself and keeps the result. If the code changes afterwards, that result no longer counts, and the agent has to run it again.</p>
+          </div>
+          <figure class="shell">
+            <pre><b>$ wastebook done zdb.1</b>
+wastebook: zdb.1 needs evidence: <span>--run &lt;run&gt;</span>, or <span>--file &lt;path&gt;:&lt;line&gt;</span>. If it cannot be checked, say why with <span>--stated "…"</span>.</pre>
+            <pre><b>$ wastebook check</b>
+src/cart.js changed after npm test passed. Run it again: wastebook run <span>-- npm test</span></pre>
+          </figure>
+        </div>
+      </section>
+
+      <section class="wrap" id="evidence">
+        <h2>What counts as evidence</h2>
+        <table class="evidence">
+          <thead>
+            <tr><th scope="col">Evidence</th><th scope="col">What Wastebook does</th><th scope="col">When it stops counting</th></tr>
+          </thead>
+          <tbody>
+            <tr><th scope="row">A command, such as npm test</th><td>Runs it and records the result</td><td>When code changes after it passed, or a later run fails</td></tr>
+            <tr><th scope="row">A line in a file</th><td>Reads the file and finds the text</td><td>When the text is gone</td></tr>
+            <tr><th scope="row">A quote from a web page</th><td>Fetches the page and finds the exact words</td><td>Never, but the ledger keeps the address</td></tr>
+            <tr><th scope="row">The agent’s word</th><td>Records it as stated, never as checked</td><td>It never counted</td></tr>
+          </tbody>
+        </table>
+      </section>
+
+      <section class="wrap" id="agents">
+        <h2>Works in the agent you already use</h2>
+        <p class="lead-in">One command connects every agent on your computer. Here is how far the connection to each one has been tested.</p>
+        <div class="grid agents">
+          <div><h3>Run in the real agent, with a real model</h3><ul><li>Claude Code</li><li>Copilot CLI</li><li>OpenCode 2</li></ul></div>
+          <div><h3>Run in the real agent, with a scripted model</h3><ul><li>Codex</li><li>Gemini CLI</li><li>Pi</li></ul></div>
+          <div><h3>Built from the documentation, not yet run</h3><ul><li>Cursor</li><li>Antigravity</li><li>Droid</li><li>Devin</li></ul></div>
+          <div><h3>Through an instructions file, without enforcement</h3><ul><li>Cline</li><li>Amp</li><li>Zed</li><li>Aider</li><li>Any other</li></ul></div>
+        </div>
+      </section>
+
+      <section class="wrap">
+        <h2>What it cannot do</h2>
+        <div class="grid limits">
+          <div><h3>Judge your tests</h3><p>It knows that the tests passed after the last change. It does not know whether they test the right thing. The ledger shows what was used, so you can decide.</p></div>
+          <div><h3>Force an agent to finish</h3><p>An agent that makes no progress is let go after a few attempts. You are told what is still open.</p></div>
+          <div><h3>Work for free</h3><p>A message that needs a brief costs about 260 extra tokens, plus the commands the agent runs. Each tool call takes about a tenth of a second longer.</p></div>
+        </div>
+      </section>
+
+      <div class="end">
+        <div class="wrap grid">
+          <div class="story">
+            <h2>Why it is called a waste book</h2>
+            <p>Merchants kept one next to the till. Everything went in as it happened, in no order. Later it was copied out cleanly into the journal, and from there posted to the ledger, where it had to add up.</p>
+            <p>In the 1770s the physicist Georg Christoph Lichtenberg named his own notebooks after it. Your agent can use one too.</p>
+          </div>
+          <div class="get">
+            <h2>Install it</h2>
+            <div class="install"><code>curl -fsSL https://wastebook.vercel.app/install.sh | sh</code><button type="button" data-copy hidden>Copy</button></div>
+            <p class="note">You need Node.js 20 or newer. <a href="/install.sh">Read the script first</a>, or see <a href="/docs">how to set it up</a>. To remove it all, run <code>wastebook uninstall</code>.</p>
+          </div>
+        </div>
+      </div>
+    </main>
+    <footer class="wrap foot">
+      <p>Wastebook is free and open source, under the MIT license.</p>
+      <ul>
+        <li><a href="https://github.com/superuserkalo/wastebook">Source on GitHub</a></li>
+        <li><a href="https://github.com/superuserkalo/wastebook/blob/main/CONTRIBUTING.md">Contribute</a></li>
+        <li><a href="https://tie-loose-ends.vercel.app">Loose Ends, its smaller sibling</a></li>
+      </ul>
+    </footer>
+    <script src="/site.js" defer></script>
+  </body>
+</html>

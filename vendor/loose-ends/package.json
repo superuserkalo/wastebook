@@ -1,0 +1,43 @@
+{
+  "name": "loose-ends",
+  "version": "0.1.0",
+  "description": "Keeps track of every request you send a coding agent, including the ones you send while it is working.",
+  "type": "module",
+  "license": "MIT",
+  "author": "superuserkalo",
+  "homepage": "https://tie-loose-ends.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superuserkalo/loose-ends.git"
+  },
+  "bugs": "https://github.com/superuserkalo/loose-ends/issues",
+  "bin": {
+    "loose-ends": "bin/loose-ends.js"
+  },
+  "exports": {
+    ".": "./src/index.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "scripts": {
+    "test": "node --test test/*.test.js"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "opencode",
+    "gemini-cli",
+    "coding-agent",
+    "hooks",
+    "cli"
+  ]
+}

@@ -1,0 +1,19 @@
+name: Support for another agent
+description: An agent that is missing, or one whose hooks changed
+body:
+  - type: input
+    id: agent
+    attributes:
+      label: Which agent?
+    validations: { required: true }
+  - type: input
+    id: docs
+    attributes:
+      label: Link to its documentation on hooks or plugins
+    validations: { required: true }
+  - type: checkboxes
+    id: help
+    attributes:
+      label: Can you help?
+      options:
+        - label: I use this agent and can test a change

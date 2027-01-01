@@ -1,0 +1,9 @@
+{
+  "name": "Wastebook",
+  "github": "https://github.com/superuserkalo/wastebook",
+  "pages": [
+    { "path": "/docs", "file": "using.md", "title": "Using Wastebook", "description": "Set up Wastebook, see every command, and fix common problems." },
+    { "path": "/docs/evidence", "file": "evidence.md", "title": "Evidence", "description": "What Wastebook accepts as evidence, and when it stops counting." },
+    { "path": "/docs/design", "file": "design.md", "title": "Design", "description": "How Wastebook is built, and why." }
+  ]
+}

@@ -1,0 +1,44 @@
+{
+  "name": "wastebook",
+  "version": "0.1.0",
+  "description": "Turns rough prompts into a clean brief, and makes coding agents prove what they say they did.",
+  "type": "module",
+  "license": "MIT",
+  "author": "superuserkalo",
+  "homepage": "https://wastebook.vercel.app",
+  "repository": {
+    "type": "git",
+    "url": "git+https://github.com/superuserkalo/wastebook.git"
+  },
+  "bugs": "https://github.com/superuserkalo/wastebook/issues",
+  "bin": {
+    "wastebook": "bin/wastebook.js"
+  },
+  "files": [
+    "bin",
+    "src",
+    "vendor",
+    "README.md",
+    "LICENSE"
+  ],
+  "engines": {
+    "node": ">=20"
+  },
+  "looseEnds": "0.1.0",
+  "scripts": {
+    "test": "node --test test/*.test.js",
+    "vendor": "node scripts/vendor.js"
+  },
+  "keywords": [
+    "claude-code",
+    "codex",
+    "cursor",
+    "copilot",
+    "opencode",
+    "gemini-cli",
+    "coding-agent",
+    "prompt",
+    "hooks",
+    "cli"
+  ]
+}
