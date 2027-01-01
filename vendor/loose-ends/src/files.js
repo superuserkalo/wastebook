@@ -2,7 +2,7 @@
 
 import { copyFileSync, existsSync, mkdirSync, readFileSync, realpathSync, renameSync, rmSync, statSync, writeFileSync } from "node:fs";
 import { dirname } from "node:path";
-import { UserError } from "./engine.js";
+import { UserError } from "./store.js";
 
 /** Write through a temporary file, so a crash cannot leave half a settings file. */
 export function writeSafely(file, text) {

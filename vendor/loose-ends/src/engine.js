@@ -6,7 +6,7 @@
 // they accept extra text, so anything unsaid is kept and returned at the next
 // moment the agent can hear it.
 
-import { Store, newId } from "./store.js";
+import { Store, UserError, newId } from "./store.js";
 import { reduce } from "./state.js";
 
 const STALE_TURN = 6 * 60 * 60 * 1000;
@@ -173,6 +173,3 @@ export class Engine {
     return end;
   }
 }
-
-/** An error whose message is meant for the person or agent who ran the command. */
-export class UserError extends Error {}

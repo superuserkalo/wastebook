@@ -3,9 +3,10 @@
 import { appendFileSync, existsSync, mkdirSync, readFileSync } from "node:fs";
 import { join } from "node:path";
 import { findAgent } from "./agents/index.js";
-import { Engine, UserError } from "./engine.js";
+import { Engine } from "./engine.js";
 import { writeBlock } from "./files.js";
 import { install, onPath, paths, status, uninstall } from "./install.js";
+import { UserError } from "./store.js";
 
 const print = (text = "") => process.stdout.write(text + "\n");
 const colour = process.stdout.isTTY && !process.env.NO_COLOR;

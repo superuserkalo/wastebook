@@ -7,6 +7,9 @@ import { fileURLToPath } from "node:url";
 export const BIN = fileURLToPath(new URL("../bin/wastebook.js", import.meta.url));
 export const temporaryFolder = () => realpathSync(mkdtempSync(join(tmpdir(), "wastebook-")));
 
+// Keep the signing key and the error log of these tests out of the real home folder.
+process.env.XDG_DATA_HOME = temporaryFolder();
+
 /** A project with one source file, and shortcuts for what a user and an agent do in it. */
 export function project(files = { "theme.js": 'const theme = "light";\nexport default theme;\n' }) {
   const cwd = temporaryFolder();

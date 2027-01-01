@@ -6,11 +6,10 @@ import { homedir } from "node:os";
 import { delimiter, dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 import { agents, findAgent } from "./agents/index.js";
-import { UserError } from "./engine.js";
 import { writeSafely } from "./files.js";
+import { UserError, dataDir } from "./store.js";
 
 const binDir = () => process.env.LOOSE_ENDS_BIN_DIR || join(homedir(), ".local", "bin");
-const dataDir = () => process.env.XDG_DATA_HOME || join(homedir(), ".local", "share");
 const shell = (text) => `'${text.replaceAll("'", "'\\''")}'`;
 
 export function paths(profile) {
@@ -34,8 +33,8 @@ export function installProgram(profile) {
   // Installing from the installed copy. Compare real paths, or a symlink on the way would make it delete itself.
   const inPlace = existsSync(runtime) && realpathSync(source) === realpathSync(runtime);
   if (!inPlace) {
-    rmSync(runtime, { recursive: true, force: true });
     for (const part of ["bin", "src", "vendor", "package.json", "LICENSE"]) {
+      rmSync(join(runtime, part), { recursive: true, force: true });
       if (existsSync(join(source, part))) cpSync(join(source, part), join(runtime, part), { recursive: true });
     }
   }
