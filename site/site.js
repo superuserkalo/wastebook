@@ -1,4 +1,4 @@
-// Pick a request in the ledger to see the words it came from.
+// Pick a request to see the words it came from.
 const requests = document.querySelectorAll("[data-from]");
 function show(chosen) {
   for (const r of requests) r.setAttribute("aria-pressed", String(r === chosen));
@@ -12,16 +12,17 @@ if (requests.length) show(requests[0]);
 
 // Copy buttons. Without JavaScript the command can still be selected by hand.
 for (const button of document.querySelectorAll("[data-copy]")) {
+  const label = button.querySelector("span");
+  const code = button.parentElement.querySelector("code");
   button.hidden = false;
   button.addEventListener("click", async () => {
-    const code = button.parentElement.querySelector("code");
     try {
       await navigator.clipboard.writeText(code.textContent.trim());
-      button.textContent = "Copied";
+      label.textContent = "Copied";
     } catch {
       getSelection().selectAllChildren(code);
-      button.textContent = "Selected";
+      label.textContent = "Selected";
     }
-    setTimeout(() => (button.textContent = "Copy"), 2000);
+    setTimeout(() => (label.textContent = "Copy"), 2000);
   });
 }

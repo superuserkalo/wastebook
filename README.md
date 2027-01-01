@@ -78,6 +78,14 @@ Hooks for Claude Code, Codex, Cursor, Copilot CLI, OpenCode, Gemini CLI, Antigra
 
 If you only want requests to stop getting lost, without the brief and the evidence, use Loose Ends alone. Do not install both: Wastebook contains it.
 
+## Do you need it?
+
+Not to make a strong agent finish more. In [a scripted test](https://github.com/superuserkalo/wastebook-skill/tree/main/experiment), Claude Code got 30 requests in rambling messages, some of them mid-task. It finished all 30 in every run, with and without Wastebook. With Claude Opus 5.6, Wastebook doubled the cost.
+
+What you get for that is a record you can check: what the agent assumed, what was tested after the last edit, and what rests on its word. Long sessions and weaker agents have not been measured yet.
+
+There is also [a version that is only a skill](https://github.com/superuserkalo/wastebook-skill), one text file with no program. It costs about a third as much extra, but the agent writes its own evidence.
+
 ## What it cannot do
 
 - **It cannot tell whether a test is any good.** It knows that `npm test` passed after the last change. It does not know that the test covers your request. The ledger shows what was used as evidence so that you can judge.

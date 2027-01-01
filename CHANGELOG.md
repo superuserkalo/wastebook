@@ -1,5 +1,10 @@
 # Changelog
 
+## 0.1.2
+
+- `wastebook --json` and `wastebook --md` work without the word `list`, as documented.
+- `wastebook list --json`, `wastebook list --md`, and `wastebook` in a project without a record no longer end with an error after printing.
+
 ## 0.1.1
 
 - Uses Loose Ends 0.1.2. The record's file name can no longer be predicted, so a repository cannot make git commit your messages. Records from 0.1.0 are ignored.

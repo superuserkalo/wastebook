@@ -1,6 +1,6 @@
 {
   "name": "loose-ends",
-  "version": "0.1.2",
+  "version": "0.1.3",
   "description": "Keeps track of every request you send a coding agent, including the ones you send while it is working.",
   "type": "module",
   "license": "MIT",

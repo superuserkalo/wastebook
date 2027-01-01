@@ -11,22 +11,25 @@
     <meta property="og:type" content="website">
     <meta name="twitter:card" content="summary_large_image">
     <link rel="icon" href="/icon.svg" type="image/svg+xml">
-    <link rel="preload" href="/fonts/schibsted-grotesk.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/newsreader.woff2" as="font" type="font/woff2" crossorigin>
+    <link rel="preload" href="/fonts/inter.woff2" as="font" type="font/woff2" crossorigin>
     <link rel="stylesheet" href="/style.css">
   </head>
   <body>
     <a class="skip" href="#main">Skip to content</a>
     <header class="wrap top">
-      <a class="name" href="/">Wastebook</a>
+      <a class="brand" href="/"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 6l7 4v17l-7-4zM16 6l7 4v17l-7-4z"/><path fill="currentColor" opacity=".55" d="M16 6L9 10v17l7-4zM30 6l-7 4v17l7-4z"/></svg>Wastebook</a>
       <nav aria-label="Main">
         <ul>
-          <li><a href="/#agents">Agents</a></li>
           <li><a href="/docs" aria-current="true">Docs</a></li>
           <li><a href="https://github.com/superuserkalo/wastebook">GitHub</a></li>
         </ul>
       </nav>
+      <div class="right">
+        <a class="button small" href="/#install">Install</a>
+      </div>
     </header>
-    <main id="main" class="wrap grid docs">
+    <main id="main" class="wrap docs">
       <nav aria-label="Documentation">
         <ul>
           {{nav}}
@@ -34,16 +37,18 @@
       </nav>
       <article>
 {{body}}
-        <p class="note"><a href="{{edit}}">Improve this page on GitHub</a></p>
+        <p><a class="muted" href="{{edit}}">Improve this page on GitHub</a></p>
       </article>
     </main>
     <footer class="wrap foot">
-      <p>Wastebook is free and open source, under the MIT license.</p>
-      <ul>
-        <li><a href="https://github.com/superuserkalo/wastebook">Source on GitHub</a></li>
-        <li><a href="https://github.com/superuserkalo/wastebook/blob/main/CONTRIBUTING.md">Contribute</a></li>
-        <li><a href="https://tie-loose-ends.vercel.app">Loose Ends, its smaller sibling</a></li>
-      </ul>
+      <div>
+        <span class="brand"><svg class="mark" viewBox="0 0 32 32" aria-hidden="true"><path fill="currentColor" d="M2 6l7 4v17l-7-4zM16 6l7 4v17l-7-4z"/><path fill="currentColor" opacity=".55" d="M16 6L9 10v17l7-4zM30 6l-7 4v17l7-4z"/></svg>Wastebook</span>
+        <p>Free and open source, under the MIT license.</p>
+        <p>Painting: Jan Gossaert, Portrait of a Merchant, about 1530. National Gallery of Art, Washington.</p>
+      </div>
+      <div><h2>Product</h2><ul><li><a href="/#install">Install</a></li><li><a href="/docs">Documentation</a></li><li><a href="https://github.com/superuserkalo/wastebook/releases">Releases</a></li></ul></div>
+      <div><h2>Project</h2><ul><li><a href="https://github.com/superuserkalo/wastebook">Source code</a></li><li><a href="https://github.com/superuserkalo/wastebook/blob/main/CONTRIBUTING.md">Contribute</a></li><li><a href="https://github.com/superuserkalo/wastebook/blob/main/SECURITY.md">Security</a></li></ul></div>
+      <div><h2>Related</h2><ul><li><a href="https://tie-loose-ends.vercel.app">Loose Ends</a></li><li><a href="https://github.com/superuserkalo/wastebook-skill">The skill version</a></li></ul></div>
     </footer>
   </body>
 </html>

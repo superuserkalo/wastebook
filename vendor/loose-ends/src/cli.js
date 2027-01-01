@@ -8,7 +8,9 @@ import { writeBlock } from "./files.js";
 import { install, onPath, paths, status, uninstall } from "./install.js";
 import { UserError } from "./store.js";
 
-const print = (text = "") => process.stdout.write(text + "\n");
+const print = (text = "") => {
+  process.stdout.write(text + "\n");
+};
 const colour = process.stdout.isTTY && !process.env.NO_COLOR;
 const bold = (t) => (colour ? `\x1b[1m${t}\x1b[22m` : t);
 const dim = (t) => (colour ? `\x1b[2m${t}\x1b[22m` : t);
@@ -18,13 +20,15 @@ const oneLine = (text, max = 72) => {
 };
 
 export async function main(profile, argv) {
-  const [name = "list", ...args] = argv;
+  // "loose-ends --all" is short for "loose-ends list --all".
+  const [name = "list", ...args] = /^--(all|json|md)$/.test(argv[0] ?? "") ? ["list", ...argv] : argv;
   try {
     const command = profile.commands[name] ?? commands[name];
     if (["--version", "-v"].includes(name)) return print(profile.version), 0;
     if (["--help", "-h", "help"].includes(name)) return print(profile.help ?? help(profile)), 0;
     if (!command) throw new UserError(`Unknown command "${name}". Run "${profile.name} help".`);
-    return (await command({ profile, args, engine: new Engine(profile, process.cwd()), print, bold, dim })) ?? 0;
+    const code = await command({ profile, args, engine: new Engine(profile, process.cwd()), print, bold, dim });
+    return typeof code === "number" ? code : 0;
   } catch (error) {
     if (!(error instanceof UserError)) throw error;
     process.stderr.write(`${profile.name}: ${error.message}\n`);

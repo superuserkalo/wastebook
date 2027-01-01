@@ -193,3 +193,25 @@ test("it works in a folder without git", () => {
   const r = runId(p.run("run", "--", "true", { cwd }));
   assert.equal(p.run("fact", "a exists", "--run", r, { cwd }).code, 0);
 });
+
+test("every command ends cleanly", () => {
+  const p = project();
+  const clean = (...args) => {
+    const r = p.run(...args);
+    assert.deepEqual([r.code, r.err], [0, ""], args.join(" "));
+    return r.out;
+  };
+  const views = [[], ["--json"], ["--md"], ["list", "--json"], ["check"], ["status"], ["rules"], ["help"], ["--version"]];
+  for (const args of views) clean(...args);
+  const id = p.say();
+  clean("write", id, "--goal", "x", "--ask", "a", "--ask", "b", "--ask", "c", "--ask", "d");
+  const r = runId({ out: clean("run", "--", "true") });
+  clean("done", `${id}.1`, "--run", r);
+  clean("done", `${id}.2`, "--stated", "needs a human eye");
+  clean("skip", `${id}.3`, "not needed");
+  clean("wait", `${id}.4`, "which one?");
+  clean("fact", "the theme is light", "--file", "theme.js:1");
+  clean("show", id);
+  for (const args of views) clean(...args);
+  clean("clear");
+});

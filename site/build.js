@@ -13,7 +13,7 @@ const read = (...path) => readFileSync(join(repo, ...path), "utf8");
 
 rmSync(out, { recursive: true, force: true });
 mkdirSync(join(out, "docs"), { recursive: true });
-for (const file of ["index.html", "style.css", "site.js", "install.sh", "icon.svg", "card.png", "robots.txt", "fonts"]) cpSync(join(site, file), join(out, file), { recursive: true });
+for (const file of ["index.html", "style.css", "site.js", "install.sh", "icon.svg", "card.png", "robots.txt", "fonts", "img"]) cpSync(join(site, file), join(out, file), { recursive: true });
 writeFileSync(join(out, "llms.txt"), read("README.md"));
 
 const slug = (text) => text.toLowerCase().replace(/<[^>]+>|[^\w\s-]/g, "").trim().replace(/\s+/g, "-");
@@ -39,7 +39,16 @@ const template = readFileSync(join(site, "docs.html"), "utf8");
 for (const page of pages) {
   const markdown = read("docs", page.file);
   const nav = pages.map((p) => `<li><a href="${p.path}"${p === page ? ' aria-current="page"' : ""}>${p.title}</a></li>`).join("\n          ");
-  const body = marked.parse(markdown).replace(/<table>/g, '<div class="scroll" tabindex="0" role="region" aria-label="Table"><table>').replace(/<\/table>/g, "</table></div>");
+  // Wide tables and code scroll sideways, so they have to be reachable with the keyboard.
+  let heading = "";
+  const body = marked
+    .parse(markdown)
+    .replace(/<h\d[^>]*>(.*?)<\/h\d>|<table>/g, (match, text) => {
+      if (text) heading = text.replace(/<[^>]+>/g, "");
+      return text ? match : `<div class="scroll" tabindex="0" role="region" aria-label="Table: ${heading}"><table>`;
+    })
+    .replace(/<\/table>/g, "</table></div>")
+    .replace(/<pre>/g, '<pre tabindex="0">');
   const fill = { title: `${page.title} | ${name}`, description: page.description, nav, body, edit: `${github}/edit/main/docs/${page.file}`, path: page.path };
   const file = page.path === "/docs" ? "docs/index.html" : `${page.path.slice(1)}.html`;
   writeFileSync(join(out, file), template.replace(/\{\{(\w+)\}\}/g, (_, key) => fill[key]));
